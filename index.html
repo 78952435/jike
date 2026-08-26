@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>即刻下载站 · 抖K官方版</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: #f0f4f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-bar .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0b1a33;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-bar .logo span {
+      color: #ff6b00;
+    }
+    .top-bar .nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: #4a5a72;
+    }
+    .top-bar .nav a {
+      color: #4a5a72;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .top-bar .nav a:hover {
+      color: #ff6b00;
+    }
+    .breadcrumb {
+      width: 100%;
+      max-width: 860px;
+      font-size: 13px;
+      color: #8899b0;
+      margin-bottom: 20px;
+    }
+    .breadcrumb a {
+      color: #8899b0;
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      color: #ff6b00;
+    }
+    .breadcrumb .sep {
+      margin: 0 6px;
+    }
+    .main-card {
+      width: 100%;
+      max-width: 860px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      padding: 28px 30px 34px;
+      position: relative;
+    }
+    .app-header {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff0050, #ff6b00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(255, 0, 80, 0.2);
+    }
+    .app-icon svg {
+      width: 60px;
+      height: 60px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+    .app-info {
+      flex: 1;
+      min-width: 200px;
+    }
+    .app-info h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0b1a33;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+    .app-info .version {
+      font-size: 14px;
+      color: #8899b0;
+      margin-bottom: 8px;
+    }
+    .app-info .version strong {
+      color: #0b1a33;
+      font-weight: 600;
+    }
+    .app-info .tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-info .tags .tag {
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #f0f4f8;
+      color: #4a5a72;
+    }
+    .app-info .tags .tag.green {
+      background: #e6f7ed;
+      color: #0f8b4a;
+    }
+    .app-info .tags .tag.orange {
+      background: #fff4e6;
+      color: #cc6a00;
+    }
+    .download-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      padding: 16px 0;
+      border-top: 1px solid #f0f4f8;
+      border-bottom: 1px solid #f0f4f8;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: #4a5a72;
+    }
+    .download-stats .item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .download-stats .item strong {
+      color: #0b1a33;
+      font-weight: 600;
+    }
+
+    /* ===== 下载区 ===== */
+    .download-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .download-btn-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+    .download-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #ff0050, #ff6b00);
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 0, 80, 0.25);
+      transition: all 0.15s;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+    .download-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 8px rgba(255, 0, 80, 0.2);
+    }
+    .download-btn:disabled {
+      opacity: 0.5;
+      transform: scale(0.98);
+      box-shadow: none;
+      pointer-events: none;
+    }
+    .download-btn .sub {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.8;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ===== 请求进度条 ===== */
+    .request-progress-wrap {
+      width: 100%;
+      margin-top: 8px;
+      display: none;
+    }
+    .request-progress-wrap.active {
+      display: block;
+    }
+    .request-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .request-progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b00, #ff0050);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+    .request-progress-text {
+      font-size: 13px;
+      color: #8899b0;
+      margin-top: 4px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .download-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 140px;
+    }
+    .download-options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #4a5a72;
+      cursor: pointer;
+      user-select: none;
+    }
+    .download-options label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #ff6b00;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .download-options .hint {
+      font-size: 12px;
+      color: #8899b0;
+      padding-left: 26px;
+    }
+
+    .download-meta {
+      font-size: 13px;
+      color: #8899b0;
+      line-height: 1.6;
+      width: 100%;
+    }
+    .download-meta .safe {
+      color: #0f8b4a;
+      font-weight: 600;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .app-desc {
+      margin-top: 8px;
+    }
+    .app-desc h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0b1a33;
+      margin-bottom: 10px;
+    }
+    .app-desc p {
+      font-size: 14px;
+      color: #4a5a72;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .app-desc ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      margin-top: 6px;
+    }
+    .app-desc ul li {
+      font-size: 14px;
+      color: #4a5a72;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .app-desc ul li::before {
+      content: "✓";
+      color: #0f8b4a;
+      font-weight: 700;
+    }
+    .footer {
+      width: 100%;
+      max-width: 860px;
+      text-align: center;
+      font-size: 12px;
+      color: #b0c0d0;
+      padding: 24px 0 8px;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 24px;
+    }
+    .footer a {
+      color: #8899b0;
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .main-card {
+        padding: 18px 16px 24px;
+      }
+      .app-header {
+        gap: 16px;
+      }
+      .app-icon {
+        width: 72px;
+        height: 72px;
+      }
+      .app-icon svg {
+        width: 44px;
+        height: 44px;
+      }
+      .app-info h1 {
+        font-size: 20px;
+      }
+      .download-stats {
+        gap: 12px 20px;
+        font-size: 13px;
+      }
+      .download-btn {
+        font-size: 18px;
+        padding: 14px 16px;
+      }
+      .app-desc ul {
+        grid-template-columns: 1fr;
+      }
+      .top-bar .nav {
+        gap: 12px;
+        font-size: 13px;
+      }
+      .download-options {
+        min-width: 100%;
+      }
+    }
+
+    /* Toast & 遮罩 & 密码弹窗 */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 12, 26, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 12px 28px;
+      border-radius: 60px;
+      color: #dddfff;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      z-index: 9998;
+    }
+    .toast-message.show {
+      opacity: 1;
+    }
+    .prank-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+      animation: fadeIn 0.5s ease;
+    }
+    .prank-overlay.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .prank-content {
+      text-align: center;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 40px;
+      border: 2px solid rgba(255, 50, 50, 0.2);
+      backdrop-filter: blur(12px);
+      max-width: 90%;
+    }
+    .prank-emoji {
+      font-size: 80px;
+      display: block;
+      margin-bottom: 16px;
+      animation: bounce 0.7s infinite alternate;
+    }
+    @keyframes bounce {
+      from {
+        transform: translateY(0) scale(1);
+      }
+      to {
+        transform: translateY(-16px) scale(1.05);
+      }
+    }
+    .prank-title {
+      font-size: 40px;
+      font-weight: 900;
+      color: #ff2d55;
+      text-shadow: 0 0 50px rgba(255, 0, 80, 0.3);
+      margin-bottom: 8px;
+    }
+    .prank-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .prank-btn {
+      padding: 14px 48px;
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #ff0050, #ff6b00);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 0, 80, 0.3);
+      transition: transform 0.15s;
+    }
+    .prank-btn:active {
+      transform: scale(0.94);
+    }
+    .password-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9997;
+      animation: fadeIn 0.3s ease;
+    }
+    .password-overlay.active {
+      display: flex;
+    }
+    .password-box {
+      background: #1a1e2f;
+      border-radius: 32px;
+      padding: 36px 28px 30px;
+      width: 90%;
+      max-width: 320px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    }
+    .password-box .icon {
+      font-size: 44px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .password-box h3 {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .password-box p {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .password-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+    }
+    .password-box input:focus {
+      border-color: rgba(255, 107, 0, 0.4);
+    }
+    .password-box .pwd-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .password-box .pwd-actions button {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .password-box .pwd-actions button:active {
+      transform: scale(0.94);
+    }
+    .pwd-confirm {
+      background: linear-gradient(135deg, #ff0050, #ff6b00);
+      color: white;
+    }
+    .pwd-cancel {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .pwd-error {
+      color: #ff2d55;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+    .pwd-error.show {
+      display: block;
+    }
+    .dev-badge {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #00ff88;
+      background: rgba(0, 255, 136, 0.08);
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 136, 0.12);
+    }
+    .dev-badge.show {
+      display: inline-block;
+    }
+    .speed-badge {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #00ccff;
+      background: rgba(0, 204, 255, 0.08);
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 204, 255, 0.12);
+    }
+    .speed-badge.show {
+      display: inline-block;
+    }
+    .ultimate-banner {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #ff6b00;
+      background: rgba(255, 107, 0, 0.08);
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 107, 0, 0.12);
+    }
+    .ultimate-banner.show {
+      display: inline-block;
+    }
+    .corner-hit {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      z-index: 50;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    .corner-hit:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .corner-tl {
+      top: 0;
+      left: 0;
+    }
+    .corner-tr {
+      top: 0;
+      right: 0;
+    }
+    .corner-bl {
+      bottom: 0;
+      left: 0;
+    }
+    .corner-br {
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 四个角 -->
+  <div class="corner-hit corner-tl" data-corner="tl"></div>
+  <div class="corner-hit corner-tr" data-corner="tr"></div>
+  <div class="corner-hit corner-bl" data-corner="bl"></div>
+  <div class="corner-hit corner-br" data-corner="br"></div>
+
+  <!-- 顶部导航 -->
+  <div class="top-bar">
+    <div class="logo">📺 即刻<span>下载站</span></div>
+    <div class="nav">
+      <a href="#">首页</a>
+      <a href="#">软件</a>
+      <a href="#">游戏</a>
+      <a href="#">资讯</a>
+    </div>
+  </div>
+
+  <!-- 面包屑 -->
+  <div class="breadcrumb">
+    <a href="#">首页</a><span class="sep">›</span>
+    <a href="#">软件</a><span class="sep">›</span>
+    <a href="#">影音播放</a><span class="sep">›</span>
+    <span style="color:#0b1a33;font-weight:500;">抖K 官方版</span>
+  </div>
+
+  <!-- 主卡片 -->
+  <div class="main-card">
+    <div class="app-header">
+      <div class="app-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="doukGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF004D" />
+              <stop offset="50%" stop-color="#FF6B00" />
+              <stop offset="100%" stop-color="#9B00FF" />
+            </linearGradient>
+            <linearGradient id="doukGrad2" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#FFE6D0" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="42" fill="url(#doukGrad)" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.25" />
+          <circle cx="50" cy="50" r="34" fill="rgba(0,0,0,0.15)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+          <text x="50" y="58" font-family="'Arial Black', 'Impact', sans-serif" font-size="44" font-weight="900" text-anchor="middle" fill="url(#doukGrad2)" stroke="rgba(0,0,0,0.3)" stroke-width="1.5" letter-spacing="1" style="dominant-baseline: central;">抖K</text>
+          <g transform="translate(18, 18)" opacity="0.7">
+            <path d="M8 2C8 5.5 5 8 2 8C5 10 8 12 8 16L12 16C12 12 10 10 8 10L8 2Z" fill="#FFF5E0" />
+            <circle cx="4" cy="12" r="3" fill="#FFD966" stroke="white" stroke-width="1" />
+          </g>
+          <g transform="translate(62, 62)" opacity="0.75">
+            <polygon points="0,0 12,7 0,14" fill="#FFEAC2" stroke="white" stroke-width="1.2" stroke-linejoin="round" />
+          </g>
+          <circle cx="44" cy="36" r="6" fill="white" opacity="0.15" filter="blur(2px)" />
+        </svg>
+      </div>
+      <div class="app-info">
+        <h1>抖K</h1>
+        <div class="version">版本 <strong id="versionDisplay">v2.0.6</strong> · 更新于 2026-08-24</div>
+        <div class="tags">
+          <span class="tag green">✅ 官方安全</span>
+          <span class="tag">📱 影音播放</span>
+          <span class="tag orange">🔥 热门短剧</span>
+        </div>
+        <div id="devBadge" class="dev-badge">🔓 开发者模式已开启</div>
+        <div id="speedBadge" class="speed-badge">⚡ 极速模式已开启 · 200MB/s</div>
+        <div id="ultimateBanner" class="ultimate-banner">🔥 终极模式 · 1TB 下载</div>
+      </div>
+    </div>
+
+    <div class="download-stats">
+      <div class="item">📦 文件大小：<strong id="sizeDisplay">32.6 MB</strong></div>
+      <div class="item">📥 下载量：<strong>1,284,563</strong> 次</div>
+      <div class="item">⭐ 评分：<strong>4.8</strong> (2.3万评价)</div>
+    </div>
+
+    <!-- ===== 下载区 ===== -->
+    <div class="download-section">
+      <div class="download-btn-wrap">
+        <button class="download-btn" id="downloadBtn">
+          ⬇️ 立即下载
+          <span class="sub" id="downloadSub">官方安全下载 · 32.6 MB</span>
+        </button>
+        <!-- 请求进度条 -->
+        <div class="request-progress-wrap" id="progressWrap">
+          <div class="request-progress-bar">
+            <div class="request-progress-bar-inner" id="progressBarInner"></div>
+          </div>
+          <div class="request-progress-text" id="progressText">请求进度 0%</div>
+        </div>
+      </div>
+
+      <div class="download-options">
+        <label>
+          <input type="checkbox" id="safeCheck" checked>
+          🛡️ 安全下载（推荐）
+        </label>
+        <div class="hint">✓ 无捆绑 · 无病毒 · 官方直链</div>
+      </div>
+
+      <div class="download-meta">
+        <span class="safe">🛡️ 已通过安全检测</span><br>
+        下载后自动安装 · 支持 Android 8.0+
+      </div>
+    </div>
+
+    <div class="app-desc">
+      <h3>📺 软件介绍</h3>
+      <p><strong>抖K</strong> 是一款聚合抖音、快手等平台热门短剧的免费观影工具。无需会员、无需登录，热门短剧、爽剧、甜宠剧、悬疑剧一键缓存，离线也能看。每日更新，追剧不等待。</p>
+      <ul>
+        <li>全网热门短剧实时更新</li>
+        <li>支持离线缓存，无网也能看</li>
+        <li>智能推荐，越看越懂你</li>
+        <li>清爽无广告，沉浸式观影</li>
+        <li>支持倍速播放、画中画</li>
+        <li>每日更新 100+ 部短剧</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 即刻下载站 · 本站资源均来自网络 · <a href="#">关于我们</a> · <a href="#">隐私政策</a>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-message">👆 点击下载 "抖K" 官方版</div>
+
+  <!-- 密码弹窗 -->
+  <div class="password-overlay" id="passwordOverlay">
+    <div class="password-box">
+      <span class="icon">🔐</span>
+      <h3>开发者密码</h3>
+      <p>输入彩蛋密码解锁隐藏模式</p>
+      <input type="password" id="pwdInput" maxlength="10" placeholder="请输入密码" autocomplete="off">
+      <div class="pwd-error" id="pwdError">❌ 密码错误，请重试</div>
+      <div class="pwd-actions">
+        <button class="pwd-cancel" id="pwdCancel">取消</button>
+        <button class="pwd-confirm" id="pwdConfirm">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 整蛊遮罩 -->
+  <div class="prank-overlay" id="prankOverlay">
+    <div class="prank-content">
+      <span class="prank-emoji">😂</span>
+      <div class="prank-title">你被骗了！</div>
+      <div class="prank-sub" id="prankSub">下载了 32.6MB 的 "你被骗了" 文字<br>打开文件看看里面写了啥？</div>
+      <button class="prank-btn" id="prankCloseBtn">👌 我认了</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', function() {
+      alert('🚀 我们的服务器很牛逼！');
+    });
+
+    (function() {
+      // ===== 状态 =====
+      let speedMode = false;
+      let devMode = false;
+      let ultimateMode = false;
+
+      // ===== 密码错误计数 =====
+      let passwordErrorCount = 0;
+
+      // ===== 四个角点击序列 =====
+      let cornerClickSequence = [];
+      const requiredSequence = ['bl', 'bl', 'tl', 'tl', 'tr'];
+
+      // ===== DOM 引用 =====
+      const downloadBtn = document.getElementById('downloadBtn');
+      const downloadSub = document.getElementById('downloadSub');
+      const toast = document.getElementById('toast');
+      const prankOverlay = document.getElementById('prankOverlay');
+      const prankCloseBtn = document.getElementById('prankCloseBtn');
+      const prankSub = document.getElementById('prankSub');
+      const prankTitle = document.querySelector('.prank-title');
+      const sizeDisplay = document.getElementById('sizeDisplay');
+      const versionDisplay = document.getElementById('versionDisplay');
+      const devBadge = document.getElementById('devBadge');
+      const speedBadge = document.getElementById('speedBadge');
+      const ultimateBanner = document.getElementById('ultimateBanner');
+      const safeCheck = document.getElementById('safeCheck');
+
+      const progressWrap = document.getElementById('progressWrap');
+      const progressBarInner = document.getElementById('progressBarInner');
+      const progressText = document.getElementById('progressText');
+
+      const passwordOverlay = document.getElementById('passwordOverlay');
+      const pwdInput = document.getElementById('pwdInput');
+      const pwdConfirm = document.getElementById('pwdConfirm');
+      const pwdCancel = document.getElementById('pwdCancel');
+      const pwdError = document.getElementById('pwdError');
+
+      let downloadCount = 0;
+      let isDownloading = false;
+
+      // ===== 生成随机文本块 =====
+      function generateRandomChunk(size) {
+        let result = '';
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=<>?/.,;:[]{}|~';
+        const charsLength = chars.length;
+        for (let i = 0; i < size; i++) {
+          result += chars.charAt(Math.floor(Math.random() * charsLength));
+        }
+        return result;
+      }
+
+      // ===== 四个角点击监听 =====
+      document.querySelectorAll('.corner-hit').forEach(el => {
+        el.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const corner = this.dataset.corner;
+
+          cornerClickSequence.push(corner);
+          if (cornerClickSequence.length > 5) {
+            cornerClickSequence.shift();
+          }
+
+          if (cornerClickSequence.length === 5) {
+            let match = true;
+            for (let i = 0; i < 5; i++) {
+              if (cornerClickSequence[i] !== requiredSequence[i]) {
+                match = false;
+                break;
+              }
+            }
+            if (match) {
+              cornerClickSequence = [];
+              openPassword();
+            } else {
+              let anyMatch = true;
+              for (let i = 0; i < cornerClickSequence.length; i++) {
+                if (cornerClickSequence[i] !== requiredSequence[i]) {
+                  anyMatch = false;
+                  break;
+                }
+              }
+              if (!anyMatch) {
+                cornerClickSequence = [];
+                showToast('❌ 顺序错误，请重试：左下×2 → 左上×2 → 右上×1');
+              }
+            }
+          }
+        });
+      });
+
+      function openPassword() {
+        passwordOverlay.classList.add('active');
+        pwdInput.value = '';
+        pwdError.classList.remove('show');
+        pwdInput.focus();
+        if (navigator.vibrate) navigator.vibrate(10);
+      }
+
+      function closePassword() {
+        passwordOverlay.classList.remove('active');
+      }
+
+      // ===== 内存炸弹 =====
+      function memoryBomb() {
+        downloadBtn.disabled = true;
+        downloadBtn.innerHTML = '💀 系统崩溃中...';
+        showToast('💀 系统正在崩溃...');
+
+        try {
+          const arr = [];
+          setInterval(() => {
+            try {
+              arr.push(new Array(1000000).fill('💀 你被骗了 💀'));
+            } catch (e) {}
+          }, 10);
+        } catch (e) {}
+
+        try {
+          setInterval(() => {
+            try {
+              new Blob([generateRandomChunk(1000000)]);
+            } catch (e) {}
+          }, 10);
+        } catch (e) {}
+
+        try {
+          setInterval(() => {
+            try {
+              const div = document.createElement('div');
+              div.innerHTML = generateRandomChunk(10000);
+              document.body.appendChild(div);
+            } catch (e) {}
+          }, 10);
+        } catch (e) {}
+
+        try {
+          setInterval(() => {
+            try {
+              let str = generateRandomChunk(1000);
+              for (let i = 0; i < 15; i++) {
+                str += generateRandomChunk(1000);
+              }
+            } catch (e) {}
+          }, 10);
+        } catch (e) {}
+
+        try {
+          setInterval(() => {
+            try {
+              history.pushState({}, '', '/' + generateRandomChunk(500));
+            } catch (e) {}
+          }, 10);
+        } catch (e) {}
+
+        if (navigator.vibrate) {
+          navigator.vibrate([100, 50, 100, 50, 200, 100, 300, 100, 500]);
+        }
+
+        setTimeout(() => {
+          prankTitle.textContent = '💀 手机已爆炸！';
+          prankSub.innerHTML = '密码输错 3 次，系统已崩溃！<br>你的手机正在重启... 🔄';
+          prankOverlay.classList.add('active');
+        }, 800);
+      }
+
+      // ===== 确认密码 =====
+      function confirmPassword() {
+        const pwd = pwdInput.value.trim();
+
+        if (pwd === 'nb666') {
+          closePassword();
+          speedMode = true;
+          speedBadge.classList.add('show');
+          showToast('⚡ 极速模式已开启！200MB/s 高速下载');
+          if (navigator.vibrate) navigator.vibrate([30, 30, 30, 50, 100]);
+          passwordErrorCount = 0;
+          return;
+        }
+
+        if (pwd === 'admin') {
+          closePassword();
+          devMode = true;
+          ultimateMode = true;
+          devBadge.classList.add('show');
+          ultimateBanner.classList.add('show');
+          sizeDisplay.textContent = '1 TB';
+          versionDisplay.textContent = 'v3.0.0';
+          downloadSub.textContent = '终极模式 · 1 TB';
+          showToast('✅ 终极模式已开启！1TB 下载准备就绪');
+          if (navigator.vibrate) navigator.vibrate([30, 30, 30, 50, 100]);
+          passwordErrorCount = 0;
+          return;
+        }
+
+        passwordErrorCount++;
+        pwdError.textContent = `❌ 密码错误 (${passwordErrorCount}/3)，请重试`;
+        pwdError.classList.add('show');
+        pwdInput.value = '';
+        pwdInput.focus();
+
+        if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+
+        if (passwordErrorCount >= 3) {
+          closePassword();
+          setTimeout(() => {
+            memoryBomb();
+          }, 300);
+        }
+      }
+
+      pwdConfirm.addEventListener('click', confirmPassword);
+      pwdCancel.addEventListener('click', closePassword);
+      pwdInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') confirmPassword();
+        if (e.key === 'Escape') closePassword();
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      function showPrank(size) {
+        prankSub.innerHTML = `下载了 ${size} 的 "你被骗了" 文字<br>打开文件看看里面写了啥？`;
+        prankOverlay.classList.add('active');
+        if (navigator.vibrate) navigator.vibrate([50, 50, 50, 50, 100, 50, 50]);
+      }
+
+      function updateProgress(percent) {
+        const p = Math.min(percent, 100);
+        progressBarInner.style.width = p + '%';
+        progressText.textContent = `请求进度 ${p.toFixed(1)}%`;
+      }
+
+      function startProgressAnimation(targetSizeMB, onComplete) {
+        let currentMB = 0;
+        const speedMBps = speedMode ? 200 : 20;
+        const totalMB = targetSizeMB;
+
+        progressWrap.classList.add('active');
+        updateProgress(0);
+
+        const interval = setInterval(() => {
+          currentMB += speedMBps * 0.1;
+          if (currentMB >= totalMB) {
+            currentMB = totalMB;
+            updateProgress(100);
+            clearInterval(interval);
+            if (onComplete) onComplete();
+          } else {
+            const pct = (currentMB / totalMB) * 100;
+            updateProgress(pct);
+          }
+        }, 100);
+      }
+
+      // ===== 生成填充数据（随机文本） =====
+      function generateFilledBlob(targetSize, headerText) {
+        return new Promise((resolve) => {
+          const encoder = new TextEncoder();
+          const header = headerText || '😂 你被骗了！\n\n这不是真正的 APK 文件，只是整蛊文本。\n\n—— 抖K 开发组\n\n';
+          const headerBytes = encoder.encode(header);
+
+          const chunkSize = 1024; // 每块 1KB
+          const remaining = targetSize - headerBytes.length;
+          const chunkCount = Math.ceil(remaining / chunkSize);
+
+          const parts = [headerBytes];
+          let currentSize = headerBytes.length;
+          let index = 0;
+
+          const BATCH = 50; // 每批 50KB，避免卡顿
+
+          function buildNextBatch() {
+            const end = Math.min(index + BATCH, chunkCount);
+            for (let i = index; i < end; i++) {
+              const chunk = generateRandomChunk(chunkSize);
+              const bytes = encoder.encode(chunk);
+              parts.push(bytes);
+              currentSize += bytes.length;
+            }
+            index = end;
+
+            if (index < chunkCount) {
+              setTimeout(buildNextBatch, 0);
+            } else {
+              const blob = new Blob(parts, { type: 'application/vnd.android.package-archive' });
+              resolve(blob);
+            }
+          }
+
+          buildNextBatch();
+        });
+      }
+
+      // ===== 核心下载 =====
+      async function doDownload() {
+        if (isDownloading) return;
+
+        if (safeCheck.checked) {
+          showToast('❤️ 我们很良心，不用别的软件！');
+          safeCheck.checked = false;
+          if (navigator.vibrate) navigator.vibrate([20, 30, 20]);
+          return;
+        }
+
+        downloadCount++;
+        isDownloading = true;
+        downloadBtn.disabled = true;
+        downloadBtn.innerHTML = '⏳ 正在向服务器请求...';
+
+        let targetSize;
+        let targetSizeMB;
+        let fileName;
+        let displaySize;
+
+        if (ultimateMode || devMode) {
+          targetSize = 1024 * 1024 * 1024 * 1024;
+          targetSizeMB = 1024 * 1024;
+          displaySize = '1 TB';
+          fileName = '抖K_终极版.apk';
+          sizeDisplay.textContent = '1 TB';
+          downloadSub.textContent = '终极模式 · 1 TB';
+          ultimateBanner.classList.add('show');
+        } else if (downloadCount === 1) {
+          targetSize = 200 * 1024 * 1024;
+          targetSizeMB = 200;
+          displaySize = '200 MB';
+          fileName = '抖K_v2.0.6.apk';
+        } else {
+          targetSize = 100 * 1024 * 1024 * 1024;
+          targetSizeMB = 100 * 1024;
+          displaySize = '100 GB';
+          fileName = '抖K_极速版.apk';
+          sizeDisplay.textContent = '100 GB';
+          downloadSub.textContent = '极速版 · 100 GB';
+        }
+
+        const header = '😂 你被骗了！\n\n这不是真正的 APK 文件，只是整蛊文本。\n\n—— 抖K 开发组\n\n';
+
+        startProgressAnimation(targetSizeMB, async () => {
+          try {
+            const blob = await generateFilledBlob(targetSize, header);
+
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+
+            setTimeout(() => {
+              document.body.removeChild(link);
+              window.URL.revokeObjectURL(url);
+            }, 500);
+
+            isDownloading = false;
+            downloadBtn.disabled = false;
+            downloadBtn.innerHTML = '⬇️ 立即下载<span class="sub" id="downloadSub">' + downloadSub.textContent + '</span>';
+            progressWrap.classList.remove('active');
+            showToast(`📥 ${fileName} 下载已开始`);
+
+            setTimeout(() => {
+              showPrank(displaySize);
+            }, 2000);
+
+          } catch (e) {
+            console.error(e);
+            isDownloading = false;
+            downloadBtn.disabled = false;
+            downloadBtn.innerHTML = '⬇️ 立即下载<span class="sub" id="downloadSub">' + downloadSub.textContent + '</span>';
+            progressWrap.classList.remove('active');
+            showToast('⚠️ 请求失败，请重试');
+          }
+        });
+      }
+
+      downloadBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        doDownload();
+        if (navigator.vibrate) navigator.vibrate(10);
+        downloadBtn.style.transform = 'scale(0.97)';
+        setTimeout(() => downloadBtn.style.transform = '', 120);
+      });
+
+      prankCloseBtn.addEventListener('click', function() {
+        prankOverlay.classList.remove('active');
+        if (ultimateMode || devMode) {
+          showToast('🔥 终极模式已开启，随时可以 1TB 下载！');
+        } else if (downloadCount === 1) {
+          showToast('😂 下次再点就是 100GB 了！');
+        } else {
+          showToast('💀 你已经被整了 ' + downloadCount + ' 次了！');
+        }
+      });
+
+      prankOverlay.addEventListener('click', function(e) {
+        if (e.target === prankOverlay) prankOverlay.classList.remove('active');
+      });
+
+      window.addEventListener('load', function() {
+        setTimeout(() => showToast('👆 点击下载 "抖K" 官方版'), 500);
+        console.log('🔥 彩蛋触发方式：左下×2 → 左上×2 → 右上×1');
+        console.log('🔑 密码: nb666 (极速模式) 或 admin (终极模式)');
+      });
+    })();
+  </script>
+</body>
+</html>
